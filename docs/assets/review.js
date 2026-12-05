@@ -123,15 +123,15 @@ function initializeReview() {
   }
   const fileMap = new Map(review.documents.map(file => [file.id, file]));
   byId('protocol-download').append(documentItem(fileMap.get('protocol-pdf'), 'h4'));
-  byId('manuscript-download').append(documentItem(fileMap.get('manuscript-pdf'), 'h3'));
+  byId('manuscript-download').append(documentItem(fileMap.get('manuscript-summary'), 'h3'));
   byId('download-grid').append(...review.documents.map(file => documentItem(file)));
   byId('supplement-downloads').append(...review.documents
-    .filter(file => !['manuscript-pdf','protocol-pdf','prisma-pdf'].includes(file.id)).map(file => documentItem(file)));
+    .filter(file => !['manuscript-pdf','manuscript-summary','protocol-pdf','prisma-pdf'].includes(file.id)).map(file => documentItem(file)));
 
   const imagePath = window.previewImage || review.prisma.image;
   const prismaImage = element('img', {src:imagePath, alt:review.prisma.alt, loading:'lazy', width:1688, height:1060});
   const zoom = element('button', {type:'button', class:'button secondary'}, 'Enlarge diagram');
-  zoom.addEventListener('click', () => showFigure('Draft PRISMA 2020 flow diagram', element('img', {src:imagePath, alt:review.prisma.alt})));
+  zoom.addEventListener('click', () => showFigure('PRISMA 2020 flow diagram', element('img', {src:imagePath, alt:review.prisma.alt})));
   byId('prisma-figure').append(prismaImage, element('figcaption', {}, review.prisma.caption), zoom);
 
   for (const [name, query] of window.searchContent) {
@@ -157,7 +157,7 @@ function table(headers, rows, label) {
 }
 
 function gradeBadge(rating) {
-  if (!rating) return element('span', {class:'muted'}, 'Pending');
+  if (!rating) return element('span', {class:'muted'}, 'Not rated');
   const count = {'High':4, 'Moderate':3, 'Low':2, 'Very low':1}[rating] ?? 0;
   return element('span', {class:'grade-mark'},
     element('span', {class:'dots', 'aria-hidden':'true'}, '●'.repeat(count) + '○'.repeat(4 - count)), rating);
@@ -167,7 +167,7 @@ function drawForest(outcome, analysis, expandable) {
   const ratio = outcome.measure === 'RR';
   const favorsInterventionOnRight = outcome.favorsInterventionOnRight ?? (ratio && outcome.category !== 'Safety');
   const baseline = ratio ? 1 : 0;
-  const all = [...analysis.studies, {name:'Pooled estimate', ...analysis}];
+  const all = analysis.singleTrial ? analysis.studies : [...analysis.studies, {name:'Pooled estimate', ...analysis}];
   const linear = value => ratio ? Math.log(value) : value;
   const points = all.flatMap(study => [linear(study.effect.low), linear(study.effect.high)]);
   const lower = Math.min(linear(baseline), ...points);
@@ -179,7 +179,7 @@ function drawForest(outcome, analysis, expandable) {
     Array.from({length:5}, (_, i) => Math.round((lower + span * i / 4) * 10) / 10);
   const frame = element('div', {class:'plot-frame'});
   for (const [index, study] of all.entries()) {
-    const pool = index === all.length - 1;
+    const pool = !analysis.singleTrial && index === all.length - 1;
     const {low, high, value} = study.effect;
     const lo = position(low);
     const hi = position(high);
@@ -207,7 +207,8 @@ function drawForest(outcome, analysis, expandable) {
     heading.append(button);
   }
   return element('figure', {class:'plot-figure'}, heading, frame,
-    element('figcaption', {}, analysis.model + ' · I² ' + analysis.i2 + '% · ' + analysis.studies.length + ' studies · ' + analysis.n + ' participants. Squares represent study estimates and their size represents weight. The diamond shows the pooled estimate and interval.' +
+    element('figcaption', {}, (analysis.singleTrial ? 'FOCUS · ' + analysis.n + ' participants. The square and line show the study estimate and its confidence interval.' :
+      analysis.model + ' · I² ' + analysis.i2 + '% · ' + analysis.studies.length + ' studies · ' + analysis.n + ' participants. Squares represent study estimates and their size represents weight. The diamond shows the pooled estimate and interval.') +
       (ratio ? ' The risk ratio axis is logarithmic.' : ' The difference axis is linear.')));
 }
 
@@ -217,7 +218,7 @@ function studyData(outcome, analysis) {
   return table(headers, analysis.studies.map(study => [
     study.name, group(study.active, study.activeEvents), group(study.control, study.controlEvents),
     element('span', {class:'number'}, format(study.effect.value) + ' (' + interval(study.effect) + ')'),
-    study.weight.toFixed(1) + '%', study.risk
+    analysis.singleTrial ? '—' : study.weight.toFixed(1) + '%', study.risk
   ]), outcome.title + ' study estimates');
 }
 
@@ -233,12 +234,13 @@ function renderEvidenceView(outcome) {
   target.replaceChildren();
   if (view === 'grade') {
     target.append(element('h4', {}, 'Certainty of evidence'), gradeBadge(outcome.grade.rating), paragraph(outcome.grade.note));
+    if (outcome.grade.domains) {
+      target.append(table(['GRADE domain', 'Judgment'], outcome.grade.domains, 'GRADE domain judgments'));
+    }
     if (outcome.absolute) {
       target.append(table(['Placebo risk', 'Estimated risk with anti-CGRP', 'Difference (95% CI)'],
         [[outcome.absolute.control, outcome.absolute.intervention, outcome.absolute.difference]], 'Absolute effects per 1,000 participants'));
     }
-  } else if (!analysis) {
-    target.append(paragraph(outcome.pending, 'muted'));
   } else if (view === 'forest') {
     target.append(drawForest(outcome, analysis, true));
   } else if (view === 'study') {
@@ -275,9 +277,9 @@ function selectOutcome(id, {restoreFocus = false, resetFilter = false} = {}) {
   if (resetFilter) selectedFilter.value = 'All';
   renderOutcomeList(restoreFocus);
   const {title, category, time, description, analysis, population} = outcome;
-  const effectDisplay = analysis ? element('div', {class:'effect-strip'},
+  const effectDisplay = element('div', {class:'effect-strip'},
     element('strong', {}, outcome.measure + ' ' + format(analysis.effect.value) + (outcome.unit ? ' ' + outcome.unit : '')),
-    element('span', {}, '95% CI ' + interval(analysis.effect)), element('span', {}, population)) : null;
+    element('span', {}, '95% CI ' + interval(analysis.effect)), element('span', {}, population));
   byId('outcome-header').replaceChildren(paragraph(category + ' · ' + time, 'eyebrow'),
     element('h3', {id:'outcome-title'}, title), paragraph(description), effectDisplay);
   renderEvidenceView(outcome);
@@ -315,22 +317,28 @@ function initializeEvidence() {
   }
   byId('findings-table').append(table(['Outcome','Time point','Effect (95% CI)','Participants','GRADE'],
     outcomes.map(item => {
-      const a = item.analysis;
+      const {analysis} = item;
+      const count = analysis.studies.length;
       return [element('a', {href:'#evidence', 'data-select':item.id}, item.title), item.time,
-        a ? element('span', {class:'number'}, item.measure + ' ' + format(a.effect.value) + ' (' + interval(a.effect) + ')') : 'Under review',
-        a ? String(a.n) + ' (' + a.studies.length + ' trials)' : 'Under review', gradeBadge(item.grade.rating)];
+        element('span', {class:'number'}, item.measure + ' ' + format(analysis.effect.value) + ' (' + interval(analysis.effect) + ')' + (analysis.singleTrial ? ' · single trial' : '')),
+        analysis.n + ' (' + count + (count === 1 ? ' trial)' : ' trials)'), gradeBadge(item.grade.rating)];
     }), 'Summary of findings'));
   byId('findings-table').addEventListener('click', event => {
     const link = event.target.closest('[data-select]');
     if (link) selectOutcome(link.dataset.select, {resetFilter:true});
   });
-  byId('trial-table').append(paragraph('Trial-level characteristics from the RevMan study information export. The populations used in each synthesis are listed with the outcome.', 'muted'),
-    table(['Trial','Drug','Design and controlled follow-up','Registry'],
+  byId('trial-table').append(paragraph('The target subgroup column counts adults with chronic migraine and ≥3 prior preventive failures. Analyzable samples varied by outcome.', 'muted'),
+    table(['Trial','Drug and trial regimens','Trial population','Design and controlled follow-up','Target subgroup','Registry'],
       evidence.trials.map(trial => [
-        element('a', {href:'https://doi.org/' + trial.doi}, trial.name), trial.drug,
-        trial.design + ' · ' + trial.period, element('a', {href:'https://clinicaltrials.gov/study/' + trial.registry}, trial.registry)
+        element('a', {href:'https://doi.org/' + trial.doi}, trial.name), trial.drug + ' · ' + trial.regimen, trial.population,
+        trial.design + ' · ' + trial.period, String(trial.targetN), element('a', {href:'https://clinicaltrials.gov/study/' + trial.registry}, trial.registry)
       ]), 'Trial characteristics'));
-  byId('availability').append(...evidence.pendingOutcomes.map(text => element('li', {}, text)));
+  for (const [label, subgroup] of [['Molecule',evidence.subgroups.molecule],['Route',evidence.subgroups.route]]) {
+    byId('subgroup-tables').append(element('h4', {}, label), table([label,'Trial','MD in days/month (95% CI)','Participants'],
+      subgroup.rows.map(([name, trial, n]) => [name, trial.name, format(trial.effect.value) + ' (' + interval(trial.effect) + ')', String(n)]),
+      'Monthly migraine days by ' + label.toLowerCase()), paragraph(subgroup.note, 'method-note'));
+  }
+  byId('availability').append(...evidence.availability.map(text => element('li', {}, text)));
   selectOutcome(active.id);
 }
 

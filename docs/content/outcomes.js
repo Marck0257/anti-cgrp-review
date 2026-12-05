@@ -1,4 +1,4 @@
-/* Verified transcriptions from RevMan and draft GRADE files. */
+/* Outcome data transcribed from RevMan and checked against the manuscript and GRADE tables. */
 window.evidenceContent = {
   "outcomes": [
     {
@@ -9,7 +9,29 @@ window.evidenceContent = {
       "description": "Change in monthly migraine days from baseline.",
       "grade": {
         "rating": "High",
-        "note": "The draft evidence profile reports no serious concerns in the GRADE domains for this outcome. The operational subgroup has chronic migraine and at least three prior preventive failures."
+        "note": "High certainty. The confidence interval lies entirely beyond the minimally important reduction of 1.0–1.5 monthly migraine days. The two low-risk trials contributed 82.3% of the weight before rounding.",
+        "domains": [
+          [
+            "Risk of bias",
+            "No downgrade"
+          ],
+          [
+            "Inconsistency",
+            "No downgrade"
+          ],
+          [
+            "Indirectness",
+            "No downgrade"
+          ],
+          [
+            "Imprecision",
+            "No downgrade"
+          ],
+          [
+            "Reporting bias",
+            "No downgrade"
+          ]
+        ]
       },
       "population": "Chronic migraine, ≥3 prior preventive failures",
       "measure": "MD",
@@ -21,7 +43,7 @@ window.evidenceContent = {
           "high": -2.41
         },
         "n": 489,
-        "i2": 0.0,
+        "i2": 0,
         "model": "Fixed effect, inverse variance",
         "studies": [
           {
@@ -77,7 +99,29 @@ window.evidenceContent = {
       "description": "Proportion with a reduction of at least 50% in monthly migraine days from baseline.",
       "grade": {
         "rating": "Moderate",
-        "note": "The draft rating cites suspected reporting bias. The explanatory footnote requires reconciliation with the FOCUS and CONQUER rows in the analysis."
+        "note": "Moderate certainty. The evidence was downgraded for suspected selective reporting because eligible DELIVER subgroup responder data were unavailable. The pooled estimate uses FOCUS and CONQUER.",
+        "domains": [
+          [
+            "Risk of bias",
+            "No downgrade"
+          ],
+          [
+            "Inconsistency",
+            "No downgrade"
+          ],
+          [
+            "Indirectness",
+            "No downgrade"
+          ],
+          [
+            "Imprecision",
+            "No downgrade"
+          ],
+          [
+            "Reporting bias",
+            "Downgraded one level"
+          ]
+        ]
       },
       "population": "Chronic migraine, ≥3 prior preventive failures",
       "measure": "RR",
@@ -94,7 +138,7 @@ window.evidenceContent = {
           "high": 8.75
         },
         "n": 379,
-        "i2": 0.0,
+        "i2": 0,
         "model": "Fixed effect, Mantel–Haenszel",
         "studies": [
           {
@@ -136,7 +180,29 @@ window.evidenceContent = {
       "description": "Proportion with a reduction of at least 30% in monthly migraine days from baseline. This threshold is additional to the registered ≥50% outcome.",
       "grade": {
         "rating": "Moderate",
-        "note": "The draft rating cites unavailable DELIVER subgroup data and reliance on a FOCUS conference abstract."
+        "note": "Moderate certainty. The evidence was downgraded because eligible DELIVER data were unavailable and the FOCUS estimate came from a post hoc conference abstract.",
+        "domains": [
+          [
+            "Risk of bias",
+            "No downgrade"
+          ],
+          [
+            "Inconsistency",
+            "No downgrade"
+          ],
+          [
+            "Indirectness",
+            "No downgrade"
+          ],
+          [
+            "Imprecision",
+            "No downgrade"
+          ],
+          [
+            "Reporting bias",
+            "Downgraded one level"
+          ]
+        ]
       },
       "population": "Chronic migraine, ≥3 prior preventive failures",
       "measure": "RR",
@@ -153,7 +219,7 @@ window.evidenceContent = {
           "high": 3.81
         },
         "n": 379,
-        "i2": 0.0,
+        "i2": 0,
         "model": "Fixed effect, Mantel–Haenszel",
         "studies": [
           {
@@ -195,7 +261,29 @@ window.evidenceContent = {
       "description": "Change on the six-item Headache Impact Test.",
       "grade": {
         "rating": "Moderate",
-        "note": "The draft rating cites risk of bias related to post hoc or incompletely reported data. The confidence interval includes improvements below the threshold cited in the evidence profile."
+        "note": "Moderate certainty. The evidence was downgraded for risk of bias from post hoc or incompletely reported data. The confidence interval includes improvements smaller than the 2.3-point threshold.",
+        "domains": [
+          [
+            "Risk of bias",
+            "Downgraded one level"
+          ],
+          [
+            "Inconsistency",
+            "No downgrade"
+          ],
+          [
+            "Indirectness",
+            "No downgrade"
+          ],
+          [
+            "Imprecision",
+            "No downgrade"
+          ],
+          [
+            "Reporting bias",
+            "No downgrade"
+          ]
+        ]
       },
       "population": "Chronic migraine, ≥3 prior preventive failures",
       "measure": "MD",
@@ -207,7 +295,7 @@ window.evidenceContent = {
           "high": -1.47
         },
         "n": 405,
-        "i2": 0.0,
+        "i2": 0,
         "model": "Fixed effect, inverse variance",
         "studies": [
           {
@@ -236,7 +324,7 @@ window.evidenceContent = {
             "activeEvents": null,
             "controlEvents": null,
             "weight": 32.4,
-            "risk": "Unrecorded in export"
+            "risk": "Some concerns"
           }
         ]
       }
@@ -249,7 +337,29 @@ window.evidenceContent = {
       "description": "Change in days of acute rescue medication use. The analysis includes a mixed episodic and chronic migraine cohort from FOCUS.",
       "grade": {
         "rating": "Moderate",
-        "note": "The draft rating was downgraded for indirectness. FOCUS contributed 418 of 502 participants from a mixed episodic and chronic migraine cohort."
+        "note": "Moderate certainty. The evidence was downgraded for indirectness. FOCUS contributed 418 of 502 participants from a mixed episodic and chronic migraine cohort with ≥3 prior preventive failures.",
+        "domains": [
+          [
+            "Risk of bias",
+            "No downgrade"
+          ],
+          [
+            "Inconsistency",
+            "No downgrade"
+          ],
+          [
+            "Indirectness",
+            "Downgraded one level"
+          ],
+          [
+            "Imprecision",
+            "No downgrade"
+          ],
+          [
+            "Reporting bias",
+            "No downgrade"
+          ]
+        ]
       },
       "population": "Mixed episodic/chronic cohort included",
       "measure": "MD",
@@ -303,7 +413,29 @@ window.evidenceContent = {
       "description": "Change on the Migraine Disability Assessment. The analysis includes a mixed episodic and chronic migraine cohort from FOCUS.",
       "grade": {
         "rating": "Moderate",
-        "note": "The draft rating was downgraded for indirectness. FOCUS contributed 418 of 500 participants from a mixed episodic and chronic migraine cohort."
+        "note": "Moderate certainty. The evidence was downgraded for indirectness. FOCUS contributed 418 of 500 participants from a mixed episodic and chronic migraine cohort with ≥3 prior preventive failures.",
+        "domains": [
+          [
+            "Risk of bias",
+            "No downgrade"
+          ],
+          [
+            "Inconsistency",
+            "No downgrade"
+          ],
+          [
+            "Indirectness",
+            "Downgraded one level"
+          ],
+          [
+            "Imprecision",
+            "No downgrade"
+          ],
+          [
+            "Reporting bias",
+            "No downgrade"
+          ]
+        ]
       },
       "population": "Mixed episodic/chronic cohort included",
       "measure": "MD",
@@ -329,7 +461,7 @@ window.evidenceContent = {
             "control": 136,
             "activeEvents": null,
             "controlEvents": null,
-            "weight": 86.0,
+            "weight": 86,
             "risk": "Some concerns"
           },
           {
@@ -343,7 +475,7 @@ window.evidenceContent = {
             "control": 42,
             "activeEvents": null,
             "controlEvents": null,
-            "weight": 14.0,
+            "weight": 14,
             "risk": "Low risk"
           }
         ]
@@ -397,10 +529,35 @@ window.evidenceContent = {
       "description": "Occurrence of treatment-emergent adverse events.",
       "grade": {
         "rating": null,
-        "note": "The safety tables and extraction sources disagree on the population or event data. A verified chronic-migraine-only effect estimate and GRADE rating are pending."
+        "note": "The GRADE tables report one trial in a mixed episodic and chronic migraine subgroup. No certainty rating was assigned. The confidence interval leaves clinically important differences in harms possible."
       },
-      "population": "Cohort under review",
-      "pending": "The supplied drafts contain inconsistent safety reporting. The safety synthesis remains under review."
+      "population": "Mixed episodic/chronic cohort, ≥3 prior preventive failures (as treated)",
+      "measure": "RR",
+      "analysis": {
+        "effect": {
+          "value": 0.99,
+          "low": 0.82,
+          "high": 1.2
+        },
+        "n": 418,
+        "singleTrial": true,
+        "model": "Single-trial estimate",
+        "studies": [
+          {
+            "name": "FOCUS 2019",
+            "effect": {
+              "value": 0.99,
+              "low": 0.82,
+              "high": 1.2
+            },
+            "active": 283,
+            "control": 135,
+            "activeEvents": 152,
+            "controlEvents": 73,
+            "risk": "Some concerns"
+          }
+        ]
+      }
     },
     {
       "id": "sae",
@@ -410,10 +567,35 @@ window.evidenceContent = {
       "description": "Occurrence of serious adverse events.",
       "grade": {
         "rating": null,
-        "note": "The safety export contains a single study and the subgroup provenance requires reconciliation. A verified chronic-migraine-only effect estimate and GRADE rating are pending."
+        "note": "The GRADE tables report one trial in a mixed episodic and chronic migraine subgroup. No certainty rating was assigned. The confidence interval leaves clinically important differences in harms possible."
       },
-      "population": "Cohort under review",
-      "pending": "The supplied drafts contain inconsistent safety reporting. The safety synthesis remains under review."
+      "population": "Mixed episodic/chronic cohort, ≥3 prior preventive failures (as treated)",
+      "measure": "RR",
+      "analysis": {
+        "effect": {
+          "value": 3.35,
+          "low": 0.17,
+          "high": 64.44
+        },
+        "n": 418,
+        "singleTrial": true,
+        "model": "Single-trial estimate",
+        "studies": [
+          {
+            "name": "FOCUS 2019",
+            "effect": {
+              "value": 3.35,
+              "low": 0.17,
+              "high": 64.44
+            },
+            "active": 283,
+            "control": 135,
+            "activeEvents": 3,
+            "controlEvents": 0,
+            "risk": "Some concerns"
+          }
+        ]
+      }
     }
   ],
   "trials": [
@@ -423,7 +605,10 @@ window.evidenceContent = {
       "design": "Phase 3b, randomized, double-blind, placebo-controlled",
       "period": "12-week double-blind period",
       "registry": "NCT03308968",
-      "doi": "10.1016/S0140-6736(19)31946-4"
+      "doi": "10.1016/S0140-6736(19)31946-4",
+      "targetN": 293,
+      "regimen": "Combined monthly and quarterly subcutaneous regimens",
+      "population": "18–70 years; 2–4 prior preventive failures"
     },
     {
       "name": "CONQUER",
@@ -431,19 +616,117 @@ window.evidenceContent = {
       "design": "Phase 3b, randomized, double-blind, placebo-controlled",
       "period": "3-month double-blind period",
       "registry": "NCT03559257",
-      "doi": "10.1016/S1474-4422(20)30279-9"
+      "doi": "10.1016/S1474-4422(20)30279-9",
+      "targetN": 86,
+      "regimen": "120 mg subcutaneous monthly after a 240 mg loading dose",
+      "population": "18–75 years; 2–4 prior preventive failures"
     },
     {
       "name": "DELIVER",
       "drug": "Eptinezumab",
       "design": "Phase 3b, randomized, double-blind, placebo-controlled",
-      "period": "24-week placebo-controlled period",
+      "period": "24-week placebo-controlled period; target subgroup data at 12 weeks",
       "registry": "NCT04418765",
-      "doi": "10.1016/S1474-4422(22)00185-5"
+      "doi": "10.1016/S1474-4422(22)00185-5",
+      "targetN": 166,
+      "regimen": "100 mg or 300 mg intravenous every 12 weeks; subgroup data were available for 100 mg",
+      "population": "18–75 years; 2–4 prior preventive failures"
     }
   ],
-  "pendingOutcomes": [
-    "Attack duration and pain intensity have no verified synthesis in the available outputs.",
-    "Verified efficacy and safety estimates at 6 and 12 months are pending."
-  ]
+  "availability": [
+    "No eligible placebo-controlled subgroup results were available beyond 12 weeks or for attack duration and pain intensity.",
+    "No erenumab trial reported an eligible disaggregated subgroup.",
+    "FOCUS included episodic and chronic migraine for acute rescue medication days, MIDAS and harms. The chronic migraine subgroup was used for the other outcomes.",
+    "DELIVER contributed MMD and HIT-6 data for eptinezumab 100 mg. Subgroup records for 300 mg were redacted and subgroup responder and harms data were unavailable."
+  ],
+  "subgroups": {
+    "molecule": {
+      "rows": [
+        [
+          "Fremanezumab",
+          {
+            "name": "FOCUS 2019",
+            "effect": {
+              "value": -3.05,
+              "low": -4.44,
+              "high": -1.66
+            },
+            "active": 196,
+            "control": 97,
+            "activeEvents": null,
+            "controlEvents": null,
+            "weight": 69.1,
+            "risk": "Low risk"
+          },
+          293
+        ],
+        [
+          "Galcanezumab",
+          {
+            "name": "CONQUER 2020",
+            "effect": {
+              "value": -5.14,
+              "low": -8.33,
+              "high": -1.95
+            },
+            "active": 43,
+            "control": 43,
+            "activeEvents": null,
+            "controlEvents": null,
+            "weight": 13.1,
+            "risk": "Low risk"
+          },
+          86
+        ],
+        [
+          "Eptinezumab 100 mg",
+          {
+            "name": "DELIVER 2023",
+            "effect": {
+              "value": -4.4,
+              "low": -7.15,
+              "high": -1.65
+            },
+            "active": 55,
+            "control": 55,
+            "activeEvents": null,
+            "controlEvents": null,
+            "weight": 17.7,
+            "risk": "Some concerns"
+          },
+          110
+        ]
+      ],
+      "note": "Test for subgroup differences: P = 0.40. Each molecule was represented by one trial. These comparisons cannot establish relative efficacy."
+    },
+    "route": {
+      "rows": [
+        [
+          "Subcutaneous",
+          {
+            "name": "FOCUS and CONQUER",
+            "effect": {
+              "value": -3.38,
+              "low": -4.66,
+              "high": -2.11
+            }
+          },
+          379
+        ],
+        [
+          "Intravenous",
+          {
+            "name": "DELIVER",
+            "effect": {
+              "value": -4.4,
+              "low": -7.15,
+              "high": -1.65
+            }
+          },
+          110
+        ]
+      ],
+      "note": "Exploratory analysis. I² was 28% in the subcutaneous subgroup. A formal between-route comparison was unavailable."
+    }
+  }
 }

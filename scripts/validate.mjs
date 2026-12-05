@@ -40,17 +40,23 @@ assert.equal(searches.length, 4, 'Expected four database queries');
 assert.equal(new Set(evidence.outcomes.map(item => item.id)).size, evidence.outcomes.length, 'Duplicate outcome identifier');
 for (const outcome of evidence.outcomes) {
   assert(outcome.title && outcome.category && outcome.time);
-  if (!outcome.analysis) {
-    assert(outcome.pending && outcome.grade?.note, 'Missing reason for pending outcome');
-    continue;
-  }
+  assert(outcome.analysis && outcome.grade?.note, 'Missing evidence or interpretation for ' + outcome.id);
   assert(['RR','MD','SMD'].includes(outcome.measure), 'Unexpected measure');
   for (const analysis of [outcome.analysis, outcome.sensitivity].filter(Boolean)) {
     const n = analysis.studies.reduce((total, study) => total + study.active + study.control, 0);
-    const weights = analysis.studies.reduce((total, study) => total + study.weight, 0);
+
     assert.equal(n, analysis.n, 'Inconsistent participant count for ' + outcome.id);
-    assert(Math.abs(weights - 100) <= analysis.studies.length * .05 + .001, 'Inconsistent weights for ' + outcome.id);
-    assert(analysis.i2 >= 0 && analysis.i2 <= 100);
+    if (analysis.singleTrial) {
+      assert.equal(analysis.studies.length, 1, 'Single-trial estimate must have one source');
+      assert.deepEqual(analysis.effect, analysis.studies[0].effect);
+      assert.equal(analysis.i2, undefined, 'Heterogeneity is unavailable for single trials');
+      assert.equal(outcome.grade.rating, null);
+    } else {
+      assert(analysis.studies.length > 1, 'Pooled estimate must use multiple trials');
+      const weights = analysis.studies.reduce((total, study) => total + study.weight, 0);
+      assert(Math.abs(weights - 100) <= analysis.studies.length * .05 + .001, 'Inconsistent weights for ' + outcome.id);
+      assert(analysis.i2 >= 0 && analysis.i2 <= 100);
+    }
     for (const {effect} of [analysis, ...analysis.studies]) {
       assert(Object.values(effect).every(Number.isFinite), 'Invalid estimate or interval');
       assert(effect.low <= effect.value && effect.value <= effect.high, 'Interval excludes estimate');
